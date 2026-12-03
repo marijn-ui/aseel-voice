@@ -1,0 +1,44 @@
+# Every Monday, reads the live pages in pages.txt, checks them against the Aseel voice
+# and posts the result to one open issue labelled voice-report.
+name: Weekly site voice report
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pyyaml
+
+      - name: Check the live pages
+        run: |
+          python voice_check.py --urls-file pages.txt --format markdown --fail-on never \
+            --title "Voice report, week of $(date -u +'%-d %B %Y')" > report.md
+          head -c 60000 report.md > body.md
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create voice-report --color 106090 \
+            --description "Weekly voice check of the live site" 2>/dev/null || true
+          num=$(gh issue list --label voice-report --state open --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file body.md
+          else
+            gh issue create --title "Voice report: live site" --label voice-report --body-file body.md
+          fi

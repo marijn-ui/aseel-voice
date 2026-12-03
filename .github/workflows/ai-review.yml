@@ -1,0 +1,57 @@
+# The AI voice reviewer. Add the label "voice-review" to a pull request and Claude reviews
+# the changed text against agent/SKILL.md, then posts one comment. It never edits files,
+# and a person still approves the pull request.
+#
+# Needs a repository secret ANTHROPIC_API_KEY (set by the AI Team).
+# Works in any Aseel repo: copy this file into .github/workflows/.
+name: AI voice review
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  review:
+    if: github.event.label.name == 'voice-review'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get the latest Aseel voice rules
+        uses: actions/checkout@v4
+        with:
+          repository: marijn-ui/aseel-voice
+          path: .aseel-voice
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pyyaml
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            You are the Aseel voice reviewer. Read .aseel-voice/agent/SKILL.md and follow it,
+            using .aseel-voice/VOICE.md, .aseel-voice/AI-DISCLOSURE.md and .aseel-voice/rules.yml.
+
+            Repository: ${{ github.repository }}
+            Pull request: ${{ github.event.pull_request.number }}
+
+            1. Run `gh pr diff ${{ github.event.pull_request.number }}` and review only the
+               user-facing text that changed (Markdown, HTML, copy strings, emails, prompts).
+            2. Run `python .aseel-voice/voice_check.py` on the changed text files.
+            3. Post exactly one comment with `gh pr comment ${{ github.event.pull_request.number }}`
+               in the review shape from SKILL.md. Do not edit or commit any file.
+          claude_args: |
+            --allowedTools "Read,Glob,Grep,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(python .aseel-voice/voice_check.py:*)"

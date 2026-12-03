@@ -1,0 +1,74 @@
+# Checks writing against the Aseel voice on every pull request.
+# Other Aseel repos can reuse it. Add this file to the repo as .github/workflows/voice.yml:
+#
+#   name: Voice check
+#   on: pull_request
+#   jobs:
+#     voice:
+#       uses: marijn-ui/aseel-voice/.github/workflows/voice-check.yml@main
+#
+# Errors fail the check. Warnings and suggestions show in the job summary.
+name: Voice check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      paths:
+        description: Files or folders to check, space separated. Default is the text files changed in the pull request.
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get the latest Aseel voice rules
+        uses: actions/checkout@v4
+        with:
+          repository: marijn-ui/aseel-voice
+          path: .aseel-voice
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pyyaml
+
+      - name: Test the checker
+        if: github.repository == 'marijn-ui/aseel-voice'
+        run: python -m unittest discover -s tests
+
+      - name: Pick the files to check
+        id: files
+        env:
+          PATHS_INPUT: ${{ inputs.paths }}
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$PATHS_INPUT" ]; then
+            list="$PATHS_INPUT"
+          elif [ "$EVENT" = "pull_request" ]; then
+            list=$(git diff --name-only --diff-filter=AM "origin/$BASE_REF...HEAD" \
+              -- '*.md' '*.mdx' '*.txt' '*.html' '*.htm' | grep -v '^\.aseel-voice/' | tr '\n' ' ' || true)
+          else
+            list="."
+          fi
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+      - name: Check the writing
+        if: steps.files.outputs.list != ''
+        env:
+          LIST: ${{ steps.files.outputs.list }}
+        run: |
+          python .aseel-voice/voice_check.py $LIST --format markdown --fail-on never >> "$GITHUB_STEP_SUMMARY"
+          python .aseel-voice/voice_check.py $LIST
