@@ -56,7 +56,8 @@ class Warnings(unittest.TestCase):
     def test_sentence_case(self):
         self.assertIn("sentence-case", rules_hit("## People Waiting For Help"))
         for ok in ["## People waiting for help", "## Pick a package. We deliver it.",
-                   "## Why Do Good uses Omid ID", "## BRAND FOUNDATION"]:
+                   "## Why Do Good uses Omid ID", "## BRAND FOUNDATION",
+                   "## Verify Omid IDs", "## More FAQs", "## Ready to be an Atal?"]:
             self.assertNotIn("sentence-case", rules_hit(ok), ok)
 
     def test_html_meta_and_buttons(self):
