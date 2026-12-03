@@ -83,7 +83,7 @@ class _HTMLText(HTMLParser):
     BLOCK = {"p", "div", "section", "article", "header", "footer", "nav", "li", "ul", "ol",
              "h1", "h2", "h3", "h4", "h5", "h6", "br", "tr", "td", "th", "button", "a",
              "title", "label", "span", "main", "aside", "figcaption", "option"}
-    HEAD = {"h1", "h2", "h3", "h4", "h5", "h6", "button", "title"}
+    HEAD = {"h1", "h2", "button", "title"}  # h3+ are often card titles and people's names
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -206,7 +206,7 @@ def _sentence_case_problems(text, allow, names):
         if start:
             start = False
             continue
-        if w[0].isupper() and w not in allow and not (len(w) > 1 and w.isupper()):
+        if w[0].isupper() and w not in allow and not re.fullmatch(r"[A-Z0-9]{2,}s?", w):
             bad.append(w)
     return bad
 
@@ -267,7 +267,7 @@ def report_markdown(findings, sources, title="Aseel voice check"):
             key = (f.level, f.rule, f.found, f.message)
             seen[key] = seen.get(key, 0) + 1
         for (lvl, rule, found, msg), n in seen.items():
-            found = found.replace("|", "\\|")
+            found, msg = found.replace("|", "\\|"), msg.replace("|", "\\|")
             out.append(f"| {lvl} | {rule} | {found} | {msg} | {n} |")
     return "\n".join(out)
 
