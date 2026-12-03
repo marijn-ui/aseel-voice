@@ -1,0 +1,257 @@
+# Aseel voice rules, read by voice_check.py and by the reviewer agent.
+# Owner: Marketing (CMO). Change a rule by pull request and log it in DECISIONS.md.
+#
+# Levels
+#   error       blocks a merge. Use only for rules with no exceptions.
+#   warning     shows on the pull request and in the weekly site report.
+#   suggestion  advice. Shows in reports, never blocks.
+#
+# Rule types
+#   pattern  a regular expression
+#   swap     wrong spelling (regex) : right spelling
+#   words    a list of words or phrases, matched as whole words
+#   check    a built-in check (sentence-case)
+# Options: ignorecase: true, except: [regex, ...] skips any line that matches.
+
+proper_nouns:
+  # Names that keep their capitals inside a sentence-case heading.
+  - Aseel
+  - Do Good
+  - Buy Good
+  - AidOS
+  - Omid ID
+  - Omid
+  - Atalan
+  - Campaign+
+  - Direct Aid
+  - Send Cash
+  - Let Aseel Decide
+  - GoodSmith
+  - Ferni
+  - Women in AI
+  - Afghanistan
+  - Afghan
+  - Gaza
+  - Palestine
+  - Palestinian
+  - Türkiye
+  - Turkey
+  - Istanbul
+  - Kabul
+  - Herat
+  - Washington
+  - Arlington
+  - World Bank
+  - Ramadan
+  - Eid
+  - Eid al-Adha
+  - Nowruz
+  - Christmas
+  - Giving Tuesday
+  - Mother's Day
+  - Dari
+  - Pashto
+  - English
+  - Instagram
+  - Facebook
+  - TikTok
+  - LinkedIn
+  - WhatsApp
+  - GitHub
+  - Claude
+  - Monday
+  - Tuesday
+  - Wednesday
+  - Thursday
+  - Friday
+  - Saturday
+  - Sunday
+  - January
+  - February
+  - March
+  - April
+  - May
+  - June
+  - July
+  - August
+  - September
+  - October
+  - November
+  - December
+  - I
+
+rules:
+  # ---------------------------------------------------------------- errors
+  - id: em-dash
+    level: error
+    pattern: '—'
+    message: 'No em dashes. Use a comma, a full stop or brackets.'
+
+  - id: en-dash
+    level: error
+    pattern: '\s–\s'
+    message: 'No en dashes as separators. Use a comma, a full stop or brackets.'
+
+  - id: double-hyphen
+    level: error
+    pattern: '(?<![-!<|])--(?![->|])'
+    message: 'No double hyphens. Use a comma, a full stop or brackets.'
+
+  - id: product-names
+    level: error
+    swap:
+      'OMID ID|OMID Id|Omid Id|Omid id|omid ID|OmidID|Omid-ID|OMID': 'Omid ID'
+      'DirectAid|Direct-Aid': 'Direct Aid'
+      'AidOs|AIDOS|Aidos(?!\.com)|Aid OS|AID OS|Aid-OS': 'AidOS'
+      'DoGood|Do-Good|Do good(?= (?:campaign|page|app|platform))': 'Do Good'
+      'BuyGood|Buy-Good|Buy good': 'Buy Good'
+      'Campaign Plus|Campaign \+|Campaign Pro': 'Campaign+'
+      'Atalan Hero': 'Atalan hero'
+      'Goodsmith|Good Smith|GOODSMITH': 'GoodSmith'
+    message: 'Write "{right}". Product names have one spelling.'
+
+  - id: unfinished
+    level: error
+    ignorecase: true
+    words: ['needs checking', 'TODO', 'TBD', 'lorem ipsum', '[name]', '[insert', 'XX']
+    message: 'Unfinished text ("{match}"). Fill it in or take it out before it goes out.'
+
+  # ---------------------------------------------------------------- warnings
+  - id: ai-tells
+    level: warning
+    ignorecase: true
+    words:
+      - delve
+      - delves
+      - delving
+      - tapestry
+      - testament to
+      - in today's fast-paced world
+      - in today's digital age
+      - I hope this email finds you well
+      - I hope this message finds you well
+      - it's important to note
+      - it is important to note
+      - game-changer
+      - game changer
+      - unlock the power
+      - harness the power
+      - seamless
+      - seamlessly
+      - leverage
+      - leveraging
+      - elevate
+      - embark
+      - navigate the complexities
+      - ever-evolving
+      - holistic
+      - synergy
+      - cutting-edge
+      - revolutionize
+      - revolutionise
+      - furthermore
+      - moreover
+      - in conclusion
+      - look no further
+      - rest assured
+    message: '"{match}" reads like AI or a brochure. Say it plainly.'
+
+  - id: not-x-but-y
+    level: warning
+    ignorecase: true
+    pattern: '\bnot (?:just|only|merely) [^.!?]{1,60}?,? but\b'
+    message: 'The "not just X but Y" formula reads like AI. Say the Y.'
+
+  - id: dignity
+    level: warning
+    ignorecase: true
+    words: ['the needy', 'poor people', 'the poor', 'helpless', 'victims', 'beggars',
+            'charity case', 'charity cases', 'third world', 'handouts', 'voiceless']
+    message: 'Use people-first words: families, people, makers, people affected by the crisis.'
+
+  - id: fake-urgency
+    level: warning
+    ignorecase: true
+    pattern: '\b(?:only \d+ (?:items?|pieces?|left)|hurry|act now|don''t miss out|selling fast)\b'
+    message: 'No fake urgency. It breaks the guarantee and the trust behind it.'
+
+  - id: do-good-speed
+    level: warning
+    ignorecase: true
+    pattern: '\b(?:2|two)\s+weeks\b'
+    message: 'Do Good aid arrives within 48 hours. Never say two weeks for Do Good.'
+
+  - id: retired-line
+    level: warning
+    ignorecase: true
+    words: ['platform for everything Do Good']
+    message: 'Proposed for retirement as the company line (brand foundation, Nov 2026). Check with Marketing.'
+
+  - id: too-narrow
+    level: warning
+    ignorecase: true
+    words: ['handmade decor from Afghanistan', 'Etsy of Afghanistan']
+    message: 'Too narrow for Aseel. Use the house paragraph in VOICE.md.'
+
+  - id: spelling-uk
+    level: warning
+    swap:
+      'organization': 'organisation'
+      'organizations': 'organisations'
+      'Organization': 'Organisation'
+      'Organizations': 'Organisations'
+      'organize': 'organise'
+      'organized': 'organised'
+      'organizing': 'organising'
+      'prioritize': 'prioritise'
+      'recognize': 'recognise'
+      'realize': 'realise'
+      'decentralized': 'decentralised'
+      'Decentralized': 'Decentralised'
+      'program': 'programme'
+      'programs': 'programmes'
+      'Program': 'Programme'
+    message: 'Company text uses British spelling: "{right}".'
+
+  - id: sentence-case
+    level: warning
+    check: sentence-case
+    message: 'Headings and buttons use sentence case: "{right}".'
+
+  - id: broken-character
+    level: warning
+    pattern: '&(?:[a-z]+|#\d+);'
+    message: 'A character code ("{match}") is showing as text. Fix the source.'
+
+  # ---------------------------------------------------------------- suggestions
+  - id: jewelry
+    level: suggestion
+    words: ['jewellery', 'Jewellery']
+    message: 'Buy Good sells to US buyers, so the category is "jewelry".'
+
+  - id: hype
+    level: suggestion
+    ignorecase: true
+    words: ['world-class', 'best-in-class', 'revolutionary', 'unparalleled', 'groundbreaking',
+            'transformative', 'impactful', 'innovative solution', 'state-of-the-art']
+    message: 'Show the proof instead of the adjective ("{match}").'
+
+  - id: hours
+    level: suggestion
+    pattern: '\b\d+\s?(?:hrs|hr)\b'
+    message: 'Write hours in full: "48 hours".'
+
+  - id: range
+    level: suggestion
+    pattern: '\b\d+\s?[-–]\s?\d+\s?(?:hours|days|weeks)\b'
+    message: 'Write ranges with "to": "24 to 48 hours".'
+
+  - id: ampersand
+    level: suggestion
+    pattern: '\s&\s'
+    message: 'Write "and" in sentences and buttons.'
+
+  - id: exclamation
+    level: suggestion
+    pattern: '!(?![\[=])'
+    message: 'No exclamation marks in aid or proof copy. One at most anywhere else.'

@@ -1,0 +1,8 @@
+# Live pages the weekly voice report reads. One URL per line.
+https://aseelapp.com/
+https://aseelapp.com/do-good
+https://aseelapp.com/buy-good
+https://aseelapp.com/atalan
+https://aseelapp.com/omid-card
+https://aseelapp.com/turkey
+https://aidos.com/
