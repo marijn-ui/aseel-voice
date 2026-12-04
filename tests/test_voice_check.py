@@ -50,8 +50,9 @@ class Warnings(unittest.TestCase):
         self.assertIn("fake-urgency", rules_hit("Only 100 items left in stock."))
 
     def test_spelling(self):
-        self.assertIn("spelling-uk", rules_hit("Our organization runs a program."))
-        self.assertNotIn("spelling-uk", rules_hit("Our organisation runs a programme."))
+        self.assertIn("spelling-us", rules_hit("Our organisation runs a programme."))
+        self.assertIn("spelling-us", rules_hit("Organisations get labelled jewellery."))
+        self.assertNotIn("spelling-us", rules_hit("Our organization runs a program."))
 
     def test_sentence_case(self):
         self.assertIn("sentence-case", rules_hit("## People Waiting For Help"))
