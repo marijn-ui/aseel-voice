@@ -1,5 +1,5 @@
 # Every Monday, reads the live pages in pages.txt, checks them against the Aseel voice
-# and posts the result to one open issue labelled voice-report.
+# and posts the result to one open issue labeled voice-report.
 name: Weekly site voice report
 
 on:
