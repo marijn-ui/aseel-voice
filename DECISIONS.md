@@ -5,6 +5,7 @@ Every change to the voice is logged here with its date, owner and status, so any
 <!-- voice-check: off -->
 | Date | Decision | Owner | Status |
 |---|---|---|---|
+| 4 Dec 2026 | The Aseel vocabulary: our words, swaps, lines and channel shapes ([VOCABULARY.md](VOCABULARY.md)). The checker suggests the swaps. | Marketing (CMO) | Proposed |
 | 4 Dec 2026 | American spelling everywhere (organization, program, color, labeled, jewelry). About 75% of our audience is in the US. Replaces the 3 Dec British spelling proposal. | Marketing (CMO) | Ruled |
 | 3 Dec 2026 | Repo created as the single source for the Aseel voice. Rules run on every pull request and weekly against aseelapp.com. | Marketing (CMO) | Proposed |
 | 3 Dec 2026 | AI disclosure standard: if AI helped, we say so, and a named person checks it ([AI-DISCLOSURE.md](AI-DISCLOSURE.md)). | Marketing (CMO), AI Team | Proposed |

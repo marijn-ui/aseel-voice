@@ -12,7 +12,7 @@ Aseel gets help to people in places where normal systems don't work, and proves 
 4. **Only what's true today.** Every number has a source and a date. Targets are not results.
 5. **Dignity first.** No pity, no staged aid, no fake urgency.
 6. **No em dashes.** Commas, periods or parentheses. Sentence case for headings and buttons.
-7. **One spelling per name.** Do Good, Buy Good, AidOS, Omid ID, Atalan, Direct Aid, Campaign+.
+7. **Our words.** Arrive, verified, in person, Atalan hero, named maker, guaranteed by Aseel. One spelling per name: Do Good, Buy Good, AidOS, Omid ID, Direct Aid, Campaign+.
 8. **If AI helped, we say so.** A named person checks it and puts their name on it.
 
 ## What's in here
@@ -20,6 +20,7 @@ Aseel gets help to people in places where normal systems don't work, and proves 
 | File | What it is |
 |---|---|
 | [VOICE.md](VOICE.md) | The guide: voice, tone by reader, mechanics, names, words we avoid |
+| [VOCABULARY.md](VOCABULARY.md) | Our words, what we say instead, the lines we use, and how they fit LinkedIn, Meta ads, Google ads, email, WhatsApp and the site |
 | [AI-DISCLOSURE.md](AI-DISCLOSURE.md) | When AI helps, how we say so, and what AI never does at Aseel |
 | [rules.yml](rules.yml) | The rules as data, so people and machines read the same list |
 | [voice_check.py](voice_check.py) | The checker. Runs on files, folders, pasted text or live web pages |
@@ -75,3 +76,5 @@ Open a pull request that edits `VOICE.md` or `rules.yml` and adds a row to [DECI
 ## Owner
 
 Marketing (CMO). Questions and suggestions: open an issue.
+
+This repo was drafted with AI help and is checked by Marketing, as our own [AI disclosure standard](AI-DISCLOSURE.md) asks.

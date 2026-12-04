@@ -245,6 +245,27 @@ rules:
     message: 'A character code ("{match}") is showing as text. Fix the source.'
 
   # ---------------------------------------------------------------- suggestions
+  - id: vocabulary
+    level: suggestion
+    ignorecase: true
+    swap:
+      'beneficiaries': 'families, people, or their names'
+      'beneficiary': 'the family, the person, or their name'
+      'courier': 'Atalan hero'
+      'couriers': 'Atalan heroes'
+      'delivery driver': 'Atalan hero'
+      'delivery agent': 'Atalan hero'
+      'handicrafts': 'handmade pieces'
+      'crafts': 'handmade pieces'
+      'vendors': 'makers'
+      'empower': 'help'
+      'empowers': 'helps'
+      'empowering': 'helping'
+      'transparent': 'show it ("see the photo")'
+      'donate now': 'a button that says what happens ("Send a winter kit")'
+      'limited time': 'a real date ("Order by Dec 11")'
+    message: 'Aseel vocabulary: "{right}". See VOCABULARY.md.'
+
   - id: hype
     level: suggestion
     ignorecase: true
