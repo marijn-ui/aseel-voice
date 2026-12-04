@@ -71,6 +71,12 @@ class Warnings(unittest.TestCase):
         self.assertNotIn("product-names", hits)
 
 
+class Vocabulary(unittest.TestCase):
+    def test_swaps(self):
+        self.assertIn("vocabulary", rules_hit("We empower beneficiaries with handicrafts."))
+        self.assertNotIn("vocabulary", rules_hit("A local Atalan hero delivers handmade pieces."))
+
+
 class CleanCopy(unittest.TestCase):
     def test_house_copy_passes(self):
         text = ("Pick a package. We deliver it. You see proof.\n"
