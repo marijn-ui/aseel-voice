@@ -6,7 +6,7 @@ Aseel exists to prove that help arrived. People trust us because we show our wor
 
 **If AI helped make something we publish, we say so. A named person checks it and puts their name on it.**
 
-We go further than the law asks. The EU lets AI-written public text go unlabelled once a person has reviewed it. We label it anyway, because our promise is proof.
+We go further than the law asks. The EU lets AI-written public text go unlabeled once a person has reviewed it. We label it anyway, because our promise is proof.
 
 ## The labels
 
@@ -45,7 +45,7 @@ The same four questions are in the pull request template, so every change in Git
 - **EU AI Act, Article 50** (in force from 2 August 2026): chatbots must tell people they are talking to AI; AI-made images and video that look real must be disclosed; AI-written text published to inform the public on matters of public interest must be disclosed unless a person reviewed it and takes editorial responsibility. The Commission's guidelines (July 2026) say that review has to be real, not a spell-check. [Practical guide](https://artificialintelligenceact.eu/it/transparency-rules-article-50/), [DLA Piper summary](https://www.dlapiper.com/en-nl/insights/publications/2026/08/the-eus-new-guidelines-on-ai-transparency). This is not legal advice; check with counsel for each market.
 - **UK Fundraising Regulator** (guidance updated December 2025): be transparent with donors about AI, publish an AI policy on your website, and have a person check AI output before it is used. [Guidance](https://www.fundraisingregulator.org.uk/about-fundraising/resources/guidance-using-artificial-intelligence-fundraising)
 - **The sector is behind.** A 2026 UK survey of charity communicators (The Saltways, small sample) found more than half of charities using AI images don't label them consistently. [IBT](https://ibt.org.uk/opinion/charities-are-using-ai-images-most-of-them-havent-told-anyone/), [Charity Digital](https://charitydigital.org.uk/topics/ai-image-guidelines-for-charities-12663)
-- **Others in our space.** GoFundMe's terms make campaign organisers answerable for AI-written campaign content and require AI agents to say they are not human ([terms](https://www.gofundme.com/c/terms)). GiveDirectly publishes its responsible AI framework ([framework](https://www.givedirectly.org/ai-framework)). On the pages we read (3 December 2026), neither promises to label AI-made content. We can lead here.
+- **Others in our space.** GoFundMe's terms make campaign organizers answerable for AI-written campaign content and require AI agents to say they are not human ([terms](https://www.gofundme.com/c/terms)). GiveDirectly publishes its responsible AI framework ([framework](https://www.givedirectly.org/ai-framework)). On the pages we read (3 December 2026), neither promises to label AI-made content. We can lead here.
 
 ## Next step
 

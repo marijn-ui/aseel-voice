@@ -231,7 +231,10 @@ def check(doc, rules, data):
                 continue
             for rx, right in r["_items"]:
                 for m in rx.finditer(line):
-                    msg = r["message"].format(match=m.group(0), right=right or "")
+                    fix = right or ""
+                    if fix and m.group(0)[0].isupper():  # keep the writer's capital
+                        fix = fix[0].upper() + fix[1:]
+                    msg = r["message"].format(match=m.group(0), right=fix)
                     out.append(Finding(doc.source, i, m.start() + 1, r["level"], r["id"],
                                        m.group(0), msg))
     return out

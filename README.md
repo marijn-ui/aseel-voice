@@ -11,7 +11,7 @@ Aseel gets help to people in places where normal systems don't work, and proves 
 3. **Short and plain.** One idea per sentence. It has to survive translation into Dari and Pashto.
 4. **Only what's true today.** Every number has a source and a date. Targets are not results.
 5. **Dignity first.** No pity, no staged aid, no fake urgency.
-6. **No em dashes.** Commas, full stops or brackets. Sentence case for headings and buttons.
+6. **No em dashes.** Commas, periods or parentheses. Sentence case for headings and buttons.
 7. **One spelling per name.** Do Good, Buy Good, AidOS, Omid ID, Atalan, Direct Aid, Campaign+.
 8. **If AI helped, we say so.** A named person checks it and puts their name on it.
 

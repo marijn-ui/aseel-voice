@@ -86,17 +86,17 @@ rules:
   - id: em-dash
     level: error
     pattern: '—'
-    message: 'No em dashes. Use a comma, a full stop or brackets.'
+    message: 'No em dashes. Use a comma, a period or parentheses.'
 
   - id: en-dash
     level: error
     pattern: '\s–\s'
-    message: 'No en dashes as separators. Use a comma, a full stop or brackets.'
+    message: 'No en dashes as separators. Use a comma, a period or parentheses.'
 
   - id: double-hyphen
     level: error
     pattern: '(?<![-!<|])--(?![->|])'
-    message: 'No double hyphens. Use a comma, a full stop or brackets.'
+    message: 'No double hyphens. Use a comma, a period or parentheses.'
 
   - id: product-names
     level: error
@@ -194,25 +194,45 @@ rules:
     words: ['handmade decor from Afghanistan', 'Etsy of Afghanistan']
     message: 'Too narrow for Aseel. Use the house paragraph in VOICE.md.'
 
-  - id: spelling-uk
+  - id: spelling-us
     level: warning
+    ignorecase: true
     swap:
-      'organization': 'organisation'
-      'organizations': 'organisations'
-      'Organization': 'Organisation'
-      'Organizations': 'Organisations'
-      'organize': 'organise'
-      'organized': 'organised'
-      'organizing': 'organising'
-      'prioritize': 'prioritise'
-      'recognize': 'recognise'
-      'realize': 'realise'
-      'decentralized': 'decentralised'
-      'Decentralized': 'Decentralised'
-      'program': 'programme'
-      'programs': 'programmes'
-      'Program': 'Programme'
-    message: 'Company text uses British spelling: "{right}".'
+      'organisation': 'organization'
+      'organisations': 'organizations'
+      'organise': 'organize'
+      'organised': 'organized'
+      'organising': 'organizing'
+      'organiser': 'organizer'
+      'organisers': 'organizers'
+      'prioritise': 'prioritize'
+      'recognise': 'recognize'
+      'recognised': 'recognized'
+      'realise': 'realize'
+      'apologise': 'apologize'
+      'analyse': 'analyze'
+      'decentralised': 'decentralized'
+      'programme': 'program'
+      'programmes': 'programs'
+      'colour': 'color'
+      'colours': 'colors'
+      'centre': 'center'
+      'behaviour': 'behavior'
+      'favourite': 'favorite'
+      'honour': 'honor'
+      'neighbour': 'neighbor'
+      'neighbours': 'neighbors'
+      'labelled': 'labeled'
+      'labelling': 'labeling'
+      'travelled': 'traveled'
+      'cancelled': 'canceled'
+      'catalogue': 'catalog'
+      'licence': 'license'
+      'defence': 'defense'
+      'jewellery': 'jewelry'
+      'whilst': 'while'
+      'amongst': 'among'
+    message: 'Most of our readers are in the US. Use American spelling: "{right}".'
 
   - id: sentence-case
     level: warning
@@ -225,11 +245,6 @@ rules:
     message: 'A character code ("{match}") is showing as text. Fix the source.'
 
   # ---------------------------------------------------------------- suggestions
-  - id: jewelry
-    level: suggestion
-    words: ['jewellery', 'Jewellery']
-    message: 'Buy Good sells to US buyers, so the category is "jewelry".'
-
   - id: hype
     level: suggestion
     ignorecase: true
